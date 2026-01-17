@@ -1,0 +1,39 @@
+body{
+	
+}
+table{
+	     border-color: red;
+		 background-color:black;
+		 border-radius: 20px;
+	}
+td{
+	     text-align: center;
+          	
+}
+input {
+	 font-size: 20px;
+	 color: red;
+	 border: 2px solid;
+     width: 45px;
+     height: 45px;
+	 margin: 5px;	
+	 border-radius: 10px;
+	 font-family:Verdana;
+	   
+	 }
+	 
+input:hover{
+	  border-color: blue;
+      color: blue;
+	  background-color: grey;
+}
+
+.inicio{
+	width: 190px;
+    height: 30px;
+	padding-left:10px;
+	padding-right:10px;
+	color: red;
+}
+
+
