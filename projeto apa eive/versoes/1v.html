@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title>Formulario</title>
+        <style>@import url('https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap');
+            :root {
+                --primary-color: rgb(17, 86, 102);
+                --primary-color-darker: rgb(7, 48, 53);
+            }
+            
+            * {
+                box-sizing: border-box;
+                outline: 0;
+            }
+            
+            body {
+                margin: 0;
+                padding: 0;
+                background: var(--primary-color);
+                font-family: 'Montserrat', sans-serif;
+                font-size: 1.2em;
+                line-height: 1.5em;
+                color: white;
+            }
+            
+            .container {
+                max-width: 640px;
+                margin: 50px auto;
+                background: transparent;
+                padding: 20px;
+                border-radius: 10px;
+            }
+            
+            .container h2, .container h6{
+                color: #fff;
+                text-align: center;
+            }
+
+            .container h2{
+                margin-bottom: 0px;
+            }
+
+            .container h6{
+                margin-top: 0px;
+            }
+
+            .required:after{
+               content:" *"; 
+                color: red;
+            }
+            form input, form label, form button {
+                display: block;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            form label{
+                margin-bottom: 0px;
+            }
+            
+            form input {
+                font-size: 14px;
+                height: 50px;
+                padding: 0 20px;
+                border-radius: 7px;
+                margin-bottom: 20px;
+            }
+            
+            form input:focus {
+                outline: 3px solid #ff6100;    
+            }
+            
+            form button{
+                font-family: 'Roboto', sans-serif;
+                border: none;
+                line-height: 15px;
+                background: #ff6100;
+                color: #fff;
+                font-size: 15px;
+                font-weight: 500;
+                height: 40px;
+                cursor: pointer;
+                margin-top: 30px;
+                width: 120px;
+                border-radius: 3px;
+                text-align: center;
+                min-height: 40px;
+                min-width: auto;
+                word-spacing: 0px;
+                display: block;
+            }
+            
+            form button:hover {
+                transition: 0.3s;
+                background: white;
+                color: #ff6100;
+                -webkit-transform: scale(1.2);
+                -ms-transform: scale(1.2);
+                transform: scale(1.2);
+            }
+            
+            p{
+                margin: 0 0 0;
+            }
+            
+
+            .form-group {
+                display: flex;
+                align-items: center;
+            }
+
+            .form-group label{
+                cursor: pointer;
+                padding-left: 10px;
+            }
+
+            .radio{
+                cursor: pointer;
+                width: 20px;
+                height: 20px;
+                margin: 0px;
+                outline: none;
+                border: 2px solid rgb(255, 255, 255);
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .radio:focus{
+                outline: none;
+            }
+
+            .radio:before{
+                content: '';
+                position: absolute;
+                background: rgb(7, 48, 53);
+                border-radius: 50%;
+                opacity: 0;
+                transition: all 550ms ease-in-out;
+            }
+
+            .radio:checked:before{
+                opacity: 1;
+            }
+
+
+            .error-text {
+                font-size: 12px;
+                color: red;
+            }
+            
+            .footer {
+                text-align: center;
+                font-size: 1.0rem;
+            }
+            .footer a {
+                color:darkgray;
+            }
+            .footer p {
+                margin: 0;
+            }
+            
+            @media (max-width: 800px) {
+                body{
+                    width: 100%;
+                    max-width: 100%;
+                    max-height: 100%;
+                }
+            }
+        
+        </style>
+    </head>
+
+    <body>
+    <section class="container">
+        <h2>Cadastro de Usuário</h2>
+        <h6>Campos obrigatórios <span class="required"></span></h6>
+
+
+        <form action="http://localhost:3000/teste" method="POST">
+          <div></div>  
+          <label class="required" for="nome">Nome completo:</label>
+            <input required type="text" name="nome" id="nome">
+            
+            <label for="email" class="required">E-mail:</label>
+            <input required type="email" name="email" id="email">
+
+            <label for="senha" class= "required">Senha:</label>
+            <input required type="password" name="password" id="password">
+
+            <label for="senha" class="required">Repita a senha:</label>
+            <input required type="password" name="password" id="password">
+            
+            <label for="telefone" class="required">Telefone para contato:</label>
+            <input required type="tel" name="telefone" id="telefone">
+
+            <label for="nascimetno" class="required">Data de nascimento:</label>
+            <input required type="date" min="1926-01-01" name="nascimento" id="date">
+            <date-util format="dd/MM/yyyy"></date-util>
+            
+            <label class="required"> Gênero:</label>
+            
+            <div class="form-group">
+                <input required class="radio" name="theradio" id= "feminino" type="radio">
+                <label for="feminino">Feminino</label>
+            </div>
+
+            <div class="form-group">
+                <input class="radio" name="theradio" id= "masculino" type="radio">
+                <label for="masculino">Masculino</label>
+            </div>
+
+            <div class="form-group">
+                <input class="radio" name="theradio" id= "outro" type="radio">
+                <label for="outro">Não está entre as opções</label>
+            </div>
+
+
+            <button type="submit">Enviar</button>
+        </form>
+    </section>
+
+    </body>
+</html>

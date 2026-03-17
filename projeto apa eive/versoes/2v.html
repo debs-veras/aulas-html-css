@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+   <head>
+       <meta charset="UTF-8">
+       <title>Formulario</title>
+       <style>@import url('https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap');
+          *{
+            box-sizing: border-box;
+            outline: 0;
+          }
+            
+          body{
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2em;
+            line-height: 1.5em;
+            color: white;
+          }
+      
+          .container{
+            max-width: 640px;
+            margin: 50px auto;
+            background: transparent;
+            padding: 20px;
+          }
+     
+          .container h2, .container h6{
+            color: #fff;
+            text-align: center;
+          }
+            
+          .container h2{
+            margin-bottom: 0px;
+          }
+            
+          .container h6{
+            margin-top: 0px;
+          }
+
+          .required:after{
+            content:" *"; 
+            color: red;
+          }
+
+          form input, form label, form button{
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+          }
+
+          form label{
+            margin-bottom: 0px;
+          }
+          
+          .input input{
+            font-size: 14px;
+            height: 45px;
+            padding: 0 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+          }
+            
+          form input:focus{
+            outline: 1px solid #ff6100;    
+          }
+            
+          form button{
+            font-family: 'Roboto', sans-serif;
+            border: none;
+            line-height: 15px;
+            background: #ff6100;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 500;
+            height: 40px;
+            cursor: pointer;
+            margin-top: 30px;
+            width: 120px;
+            border-radius: 3px;
+            text-align: center;
+            min-height: 40px;
+            min-width: auto;
+            word-spacing: 0px;
+          }
+            
+          form button:hover{
+            transition: 0.3s;
+            background: white;
+            color: #ff6100;
+            -webkit-transform: scale(1.2);
+            -ms-transform: scale(1.2);
+            transform: scale(1.2);
+          }
+            
+          .form-group{
+            display: flex;
+            align-items: center;
+          }
+
+          .form-group label{
+            cursor: pointer;
+            padding-left: 10px;
+          }
+
+          .radio{
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+            margin: 0px;
+            outline: none;
+            border: 2px solid rgb(255, 255, 255);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+          .radio:focus{
+            outline: none;
+          }
+
+          .radio:before{
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0;
+            transition: all 550ms ease-in-out;
+          }
+
+          .radio:checked:before{
+            opacity: 1;
+          }
+    
+          @media(max-width: 800px) {
+            body{
+              width: 100%;
+              max-width: 100%;
+              max-height: 100%;
+            }
+          }
+
+          .input span.error{
+            display: flex;
+            padding: 0;
+            background-color: rgba(255, 0, 0, 0.2);
+          }
+
+          .input span.error.active{
+            border: 1px solid red;
+            padding: 0.4em;
+          } 
+        </style>
+        
+    </head>
+    <body>
+      <section class="container">
+        <h2>Cadastro de Usuário</h2>
+        <h6>Campos obrigatórios <span class="required"></span></h6>
+        <form action="" method="POST">
+
+          <div class="input">
+            <label class="required" for="nome">Nome completo:</label>
+            <input required type="text" name="nome" id="nome">
+            <span class="error"></span>
+          </div>
+
+          <div class="input">
+            <label for="email" class="required">E-mail:</label>
+            <input required type="email" name="email" id="email">
+            <span class="error"></span>
+          </div>
+
+          <div class="input">
+            <label for="password" class= "required">Senha:</label>
+            <input required type="password" name="password" id="password">
+            <span class="error"></span>
+          </div>
+
+          <div class="input">
+            <label for="confirm_password" class="required">Repita a senha:</label>
+            <input required type="password" name="confirm_password" id="confirm_password">
+            <span class="error"></span>
+          </div>
+
+          <div class="input">
+            <label for="telefone" class="required">Telefone para contato:</label>
+            <input required type="tel" name="telefone" id="telefone" oninput="maskFunc(this)">
+            <span class="error"></span>
+          </div>
+
+          <div class="input">
+            <label for="profissao" class="required">Profissão:</label>
+            <input required type="text" name="profissao" id="profissao">
+            <span class="error"></span>
+          </div>
+     
+          <div class="input">
+            <label for="dataNascimento" class="required">Data de nascimento:</label>
+            <input required type="date" min="1926-01-01" name="dataNascimento" id="date">
+            <span class="error"></span>
+          </div>
+          <label class="required"> Gênero:</label>
+            <div class="form-group">
+              <input class="radio" name="theradio" id= "feminino" type="radio">
+              <label for="feminino">Feminino</label>
+            </div>
+
+            <div class="form-group">
+              <input class="radio" name="theradio" id= "masculino" type="radio">
+              <label for="masculino">Masculino</label>
+            </div>
+
+            <div class="form-group">
+              <input class="radio" name="theradio" id= "outro" type="radio">
+              <label for="outro">Não está entre as opções</label>
+            </div>
+            <span class="error"></span>
+
+          <button type="submit">Enviar</button>
+        </form>
+      </section>
+    </body>
+    <script type="text/javascript">
+      const fields = document.querySelectorAll("[required]")
+      function ValidateField(field){
+        function verifyErrors(){
+          let foundError = false;
+          for(let error in field.validity)
+            if(field.validity[error] && !field.validity.valid)
+              foundError = error    
+            else if(field.type == "date"){
+              let dataAtual = new Date();
+              let data = field.value;
+              data = new Date(data);
+              if(data > dataAtual)
+                foundError ="rangeUnderflow" 
+            }
+            else if(field.id == "confirm_password")
+              if(!validatePassword())
+                foundError = "typeMismatch"
+          return foundError;
+        }
+
+        function customMessage(typeError){
+          const messages = {
+              valueMissing: "Por favor, preencha este campo",
+              typeMismatch: "Por favor, preencha  um formato válido",
+              rangeUnderflow: "Por favor preencha com uma data valida"
+            }
+          return messages[typeError]
+        } 
+
+        function setCustomMessage(message){
+          const spanError = field.parentNode.querySelector("span.error")
+          if(message){
+            spanError.classList.add("active")
+            spanError.innerHTML = message
+          }else{
+            spanError.classList.remove("active")
+            spanError.innerHTML = ""
+          }
+        }
+
+        function validatePassword(){
+          var password = document.getElementById("password")
+          var confirm_password = document.getElementById("confirm_password");
+          if(password.value != confirm_password.value)
+            return false
+          else 
+            return true
+        }
+
+        return function(){
+          const error = verifyErrors()
+          if(error){
+            const message = customMessage(error)
+            field.style.border = "1px solid red"
+            setCustomMessage(message)
+           }else{
+             field.style.border = "1px solid green"
+             setCustomMessage()
+           }
+        }
+      }
+
+      function customValidation(event){
+        const field = event.target
+        const validation = ValidateField(field)
+        validation()
+      }
+
+      for(let field of fields){
+        field.addEventListener("invalid", event => { 
+          event.preventDefault()
+          customValidation(event)
+        })
+        field.addEventListener("blur", customValidation)
+      }
+
+      document.querySelector("form").addEventListener("submit", event => {
+        event.preventDefault()
+      })
+      
+      // Aplicando a máscara no telefone.
+      function maskFunc( object ){
+    	  let tel = object.value;
+        console.log("aqui");
+    	tel=tel.replace(/\D/g,""); // remove tudo o que não for número
+    
+    	if(tel.length>=10)
+    		tel=tel.replace(/(.{4})$/,"-$1"); // adiciona o traço nos últimos 4 números
+    	
+    	// adiciona os parênteses do DDD
+    	tel=tel.replace(/^(\d)/,"($1"); 
+    	tel=tel.replace(/(.{3})(\d)/,"$1) $2");
+    	object.value = tel;
+	}
+    </script>
+</html>
